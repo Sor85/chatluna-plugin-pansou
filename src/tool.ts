@@ -1,3 +1,4 @@
+import { loggerOf } from '@chatluna/utils'
 import type { Context } from 'cordis'
 import { Schema } from '@chatluna/schema'
 import type { ToolDefinition } from '@chatluna/tool'
@@ -65,7 +66,7 @@ export function createPansouTool(ctx: Context, config: Config, lifetime: AbortSi
         return formatPansouResults(links, keyword, input.maxResults ?? config.maxResults, config.maxResultsByCloudType)
       } catch (error) {
         signal.throwIfAborted()
-        ctx.logger.warn('PanSou search failed')
+        loggerOf(ctx).warn('PanSou search failed')
         return `PanSou 搜索失败：${safeErrorMessage(error, config.token)}`
       }
     },

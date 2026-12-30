@@ -28,16 +28,20 @@
   },
   "peerDependencies": {
     "@chatluna/schema": ">=2.0.0-alpha.0",
-    "cordis": "^4.0.0-rc.12"
+    "@chatluna/utils": ">=2.0.0-alpha.3",
+    "cordis": "4.0.0-rc.16"
   },
   "devDependencies": {
     "@chatluna/schema": "workspace:*",
     "@chatluna/tool": "workspace:*",
     "@chatluna/permission": "workspace:*",
     "@chatluna/symbol": "workspace:*",
+    "@chatluna/utils": "workspace:*",
+    "@cordisjs/logger": "1.0.0-rc.0",
     "@types/node": "24.13.3",
-    "cordis": "4.0.0-rc.12",
-    "typescript": "7.0.2",
+    "chatluna": "workspace:*",
+    "cordis": "4.0.0-rc.16",
+    "typescript": "7.1.2",
     "vitest": "^3.2.4"
   },
   "cordis": {

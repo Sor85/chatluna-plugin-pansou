@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { Context } from 'cordis'
+import Logger from '@cordisjs/logger'
+import { installNamespace } from 'chatluna/namespace'
 import Permissions from '@chatluna/permission'
 import Tools, { toolSpec } from '@chatluna/tool'
 import { Config } from '../src/config'
@@ -27,12 +29,14 @@ async function backend(handler: Parameters<typeof startBackend>[0] = (_req, resp
 
 async function runtime(overrides: Partial<Config> = {}, serverHandler?: Parameters<typeof startBackend>[0]) {
   const server = await backend(serverHandler)
-  const ctx = new Context()
+  const ctx = installNamespace(new Context())
   cleanups.push(() => ctx.fiber.dispose())
+  await ctx.plugin(Logger)
   await ctx.plugin(Permissions, {})
   await ctx.plugin(Tools, {})
   const config = { ...Config.parse({ baseUrl: server.url }), ...overrides }
-  const fiber = await ctx.plugin(plugin, config)
+  const fiber = ctx.plugin(plugin, config)
+  await fiber
   const execute = (args: Parameters<Tools['execute']>[0]['args'], signal?: AbortSignal) => ctx.tools.execute({ name: 'pansou_search', args, signal })
   return { ctx, server, fiber, execute }
 }
@@ -164,7 +168,7 @@ describe('Cordis + 原生 Tools 集成', () => {
   it('错误文本脱敏并使用中文前缀，日志不含正文', async () => {
     const { ctx, execute } = await runtime({ token: 'fixture-token' }, (_req, res) => { res.writeHead(401); res.end('echo fixture-token') })
     const logs: unknown[] = []
-    ctx.logger.exporter({ colors: 0, export: (message) => logs.push(message) })
+    ctx.std.logger.exporter({ colors: 0, export: (message) => logs.push(message) })
     const result = await execute({ keyword: 'x' })
     expect(result.ok).toBe(true)
     if (result.ok) {
