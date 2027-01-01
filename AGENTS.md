@@ -22,7 +22,7 @@ ChatLuna v2 网盘资源搜索插件。独立源码目录是唯一编辑入口�
 
 - 在源码根目录运行 `node scripts/publish.mjs --dry-run` 演练，正式发布运行 `node scripts/publish.mjs`；npm 两步验证使用 `--otp=<验证码>`，`--help` 查看说明。
 - 发布在本机构建，不使用 GitHub Actions 获取私有 v2 依赖。构建副本、安装依赖和源目录不生成锁文件的规则与开发相同；详细发布边界见 `scripts/AGENTS.md`。
-- 公开仓库为 `Sor85/chatluna-plugin-pansou`，版本仅取 package.json，不由发布脚本递增。
+- 公开仓库为 `sor85-chatluna-plugins/chatluna-plugin-pansou`，版本仅取 package.json，不由发布脚本递增。
 
 ## 子目录说明
 
