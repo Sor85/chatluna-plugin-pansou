@@ -20,6 +20,7 @@ ChatLuna v2 网盘资源搜索插件。独立源码目录是唯一编辑入口�
 
 ## 发布
 
+- 发布到 npm 由 GitHub Actions 完成：推送 `v<版本>` 标签触发 `.github/workflows/publish.yml`，流程在 `sor85-chatluna-plugins/plugin-ci`。发版在 `CHANGELOG.md` 写「## 未发布」段落并提交推送后，运行 `node ../plugin-ci/scripts/release.mjs .`。`scripts/publish.mjs` 只用于 `--dry-run` 演练或 Actions 不可用时的应急发布：它发布后也会推送标签，会再触发一次 Actions 并因版本已存在而失败。
 - 在源码根目录运行 `node scripts/publish.mjs --dry-run` 演练，正式发布运行 `node scripts/publish.mjs`；npm 两步验证使用 `--otp=<验证码>`，`--help` 查看说明。
 - 发布在本机构建，不使用 GitHub Actions 获取私有 v2 依赖。构建副本、安装依赖和源目录不生成锁文件的规则与开发相同；详细发布边界见 `scripts/AGENTS.md`。
 - 公开仓库为 `sor85-chatluna-plugins/chatluna-plugin-pansou`，版本仅取 package.json，不由发布脚本递增。
