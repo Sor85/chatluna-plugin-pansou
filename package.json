@@ -20,8 +20,6 @@
   "scripts": {
     "sync": "node scripts/sync-to-v2.mjs --once",
     "sync:watch": "node scripts/sync-to-v2.mjs",
-    "release": "node scripts/publish.mjs",
-    "release:dry-run": "node scripts/publish.mjs --dry-run",
     "build": "yakumo build",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run"
